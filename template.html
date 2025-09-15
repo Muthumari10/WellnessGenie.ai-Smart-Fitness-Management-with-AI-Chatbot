@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- This website template was created by: Christopher Deleon -->
+<html lang="en">
+<head>
+	<title>Forward Fitness Club</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="css/styles.css">
+	<link href="https://fonts.googleapis.com/css2?family=Francois+One&family=Roboto+Slab&display=swap" rel="stylesheet">
+	<link rel="shortcut icon" href="images/favicon.ico">
+	<link rel="icon" type="images/png" sizes="32x32" href="images/favicon-32.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+	<link rel="icon" sizes="192x192" href="images/android-chrome-192.png">
+	<style>
+		/* Paste your CSS from styles.css here */
+		body {
+		   font-family: Arial, sans-serif;
+	   }
+
+	   .chatbot-container {
+		   position: fixed;
+		   bottom: 20px;
+		   right: 20px;
+	   }
+
+	   .chatbot-gif {
+		   width: 100px;
+		   height: 100px;
+		   cursor: pointer;
+	   }
+
+	   .chatbot {
+		   display: none;
+		   width:350px;
+		   height: 500px;
+		   border: 1px solid #ccc;
+		   border-radius: 10px;
+		   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		   background-color: white;
+		   flex-direction: column;
+	   }
+
+	   .chat-header {
+		   display: flex;
+		   justify-content: space-between;
+		   align-items: center;
+		   padding: 10px;
+		   background-color: #007bff;
+		   color: white;
+		   border-top-left-radius: 10px;
+		   border-top-right-radius: 10px;
+	   }
+
+	   .chat-body {
+		   flex: 1;
+		   padding: 10px;
+		   overflow-y: auto;
+	   }
+
+	   .chat-footer {
+		   display: flex;
+		   padding: 10px;
+		   border-top: 1px solid #ccc;
+	   }
+
+	   .chat-footer input {
+		   flex: 1;
+		   padding: 5px;
+		   border: 1px solid #ccc;
+		   border-radius: 5px;
+	   }
+
+	   .chat-footer button {
+		   margin-left: 10px;
+		   padding: 5px 10px;
+		   border: none;
+		   border-radius: 5px;
+		   background-color: #007bff;
+		   color: white;
+		   cursor: pointer;
+	   }
+
+	   .message {
+		   margin: 5px 0;
+		   padding: 10px;
+		   border-radius: 10px;
+	   }
+
+	   .bot-message {
+		   background-color: #f1f1f1;
+	   }
+
+	   .user-message {
+		   background-color: #007bff;
+		   color: white;
+		   align-self: flex-end;
+	   }
+   </style>
+</head>
+<body>
+
+	<div id="container">
+	
+	<!-- Mobile Nav --> 
+		<nav class="mobile-nav">
+			<div id="menu-links">
+				<a href="index.html">Home</a>
+				<a href="about.html">About Us</a>
+				<a href="classes.html">Classes</a>
+				<a href="nutrition.html">Nutrition</a>
+				<a href="contact.html">Contact Us</a>
+			</div>
+			<a class="menu-icon" onclick="hamburger()">
+				<div>&#9776;</div>
+			</a>
+		</nav>
+
+		<!-- Use the header area for the website name or logo -->
+		<header id="ffc-logo">
+			<a href="index.html"><img src="images/forward-fitness-logo.png" alt="Forward Fitness Club logo"></a>
+		</header>
+
+		<!-- Tablet, Desktop Nav -->
+		<nav class="tablet-desktop">
+			<ul>
+				<li><a href="index.html">Home</a></li> 
+				<li><a href="about.html">About Us</a></li> 
+				<li><a href="classes.html">Classes</a></li> 
+				<li><a href="nutrition.html">Nutrition</a></li> 
+				<li><a href="contact.html">Contact Us</a></li>
+			</ul>
+		</nav>
+		
+		<!-- Use the main area to add the main content of the webpage -->
+		<main>
+		
+		<div>
+		</div>
+	</div>
+	<div class="chatbot-container">
+		<img src="chatbot.gif" alt="Chatbot" class="chatbot-gif" onclick="toggleChatbot()">
+		<div class="chatbot" id="chatbot">
+			<div class="chat-header">
+				<h4>Fitness Bot</h4>
+				<button onclick="closeChatbot()">X</button>
+			</div>
+			<div class="chat-body" id="chat-body">
+				<div class="message bot-message">Hi! I'm your fitness assistant. How can I help you today?</div>
+			</div>
+			<div class="chat-footer">
+				<input type="text" id="user-input" placeholder="Say Something..." onkeypress="handleKeyPress(event)">
+				<button onclick="sendMessage()">Send</button>
+			</div>
+		</div>
+	</div>
+		</main>
+		
+		<!-- Use the footer area to add webpage footer content -->
+		<footer>
+		
+			<div class="copyright">
+				<p>&copy; Copyright 2021. All Rights Reserved.</p>
+				<p><a href="mailto:forwardfitness@club.net">forwardfitness@club.net</a></p>
+			</div>
+			
+			<div class="social">
+				<a href="https://www.facebook.com/fwdfitclub" target="_blank"><img src="images/facebook-logo.png" alt="black and white Facebook logo"></a>
+				<a href="https://twitter.com/fwdfitclub" target="_blank"><img src="images/twitter-logo.png" alt="black and white Twitter logo"></a>
+			</div>
+			
+		</footer>
+	
+	</div>
+	<script>
+		// Paste your JavaScript from script.js here
+		document.addEventListener("DOMContentLoaded", () => {
+			const inputField = document.getElementById("user-input");
+			inputField.addEventListener("keydown", (e) => {
+				if (e.key === "Enter") {
+					sendMessage();
+				}
+			});
+		});
+	
+		function openChatbot() {
+			document.getElementById('chatbot').style.display = 'flex';
+		}
+	
+		function toggleChatbot() {
+			const chatbot = document.getElementById('chatbot');
+			chatbot.style.display = chatbot.style.display === 'none' ? 'flex' : 'none';
+		}
+	
+		function closeChatbot() {
+			document.getElementById('chatbot').style.display = 'none';
+		}
+	
+		function handleKeyPress(event) {
+			if (event.key === 'Enter') {
+				sendMessage();
+			}
+		}
+	
+		function sendMessage() {
+			const userInput = document.getElementById('user-input');
+			const message = userInput.value.trim();
+			if (message) {
+				addMessage(message, 'user-message');
+				userInput.value = '';
+				setTimeout(() => {
+					const response = getResponse(message);
+					addMessage(response, 'bot-message');
+					textToSpeech(response);
+				}, 500);
+			}
+		}
+	
+		function addMessage(message, className) {
+			const chatBody = document.getElementById('chat-body');
+			const messageDiv = document.createElement('div');
+			messageDiv.className = 'message ' + className;
+			messageDiv.textContent = message;
+			chatBody.appendChild(messageDiv);
+			chatBody.scrollTop = chatBody.scrollHeight;
+		}
+	
+		function textToSpeech(text) {
+			let synth = window.speechSynthesis;
+			let utterance = new SpeechSynthesisUtterance(text);
+			synth.speak(utterance);
+		}
+	
+		function getResponse(userInput) {
+			// Define fitness-related questions and corresponding answers
+			const fitnessQuestions = [
+				["hi", "hey", "hello", "good morning", "good afternoon", "yes"],
+				["fine"],
+				["how are you", "how is your fitness journey going", "how do you stay fit"],
+				["what is the best exercise for building muscle"],
+				["best workouts for muscle gain"],["how to do hit workouts"],
+				["what are effective exercises for losing belly fat"], 
+				["how many times a week should I work out"],
+				["best pre-workout meal"],["what to eat before exercising"],
+				["tips for workout motivation"],["why should I stretch"],
+				["what are the benefits of stretching"],["importance of stretching"],
+				["how can I improve my endurance", "best exercises for endurance", "tips for increasing stamina"],
+				["benefits of high-intensity interval training"],["what is HIIT"],
+				["how important is diet in fitness", "what should I eat for a healthy diet"],
+				["how can I prevent injuries while exercising", "tips for avoiding workout injuries"],
+				["what are some good home workouts", "exercises I can do at home", "best home workout routines"],
+				["importance of hydration", "how to stay hydrated"],
+				["what are the best recovery practices after a workout", "how to recover after exercising"],
+				["how can I gain muscle mass"],["what should I eat before workout"],["how do I stay motivated to work out"],
+				["how often should I exercise"]
+			];
+	
+			const fitnessAnswers = [
+				["Hello! Ready to talk about fitness?", "Hi! How can I assist you with your fitness goals today?", "Hey! Let's get fit!"],
+				["Good to hear this", "Glad to hear that!"],
+				["I'm feeling great and fit! How about you?", "I'm doing well, staying active. How about you?", "Feeling strong and healthy, how are you?"],
+				
+				["The best exercises for building muscle include compound movements like squats, deadlifts, bench presses, and pull-ups."],
+				["Effective workouts for muscle gain include weight lifting, resistance training, and bodyweight exercises like push-ups and pull-ups."],["HIIT workouts can include exercises like sprints, burpees, and jump squats."],
+				["To lose belly fat, combine cardio exercises like running or cycling with strength training and a healthy diet."],
+				["It's recommended to exercise at least 3-5 times a week, depending on your fitness level and goals."],
+				
+				["A good pre-workout meal could be oatmeal with fruit, Greek yogurt with granola, or a piece of whole-grain toast with avocado."],["Aim to eat 30-60 minutes before exercising for optimal energy."],
+				
+				["Keeping a workout journal and rewarding yourself for milestones can also help maintain motivation."],
+				["Stretching helps improve flexibility, reduce the risk of injury, and can enhance your overall workout performance."],
+				["Stretching also helps in relieving muscle tension and soreness."],["Incorporating dynamic stretching before workouts and static stretching after can be very beneficial."],
+				["To improve endurance, incorporate activities like running, cycling, swimming, and interval training into your routine.", "Gradually increase the intensity and duration of your workouts to build stamina.", "Consistency and proper rest are key to enhancing endurance."],
+				
+				["Benefits of HIIT include improved cardiovascular health, increased fat burning, and shorter workout times."],["HIIT stands for High-Intensity Interval Training and involves short bursts of intense exercise followed by rest periods."],
+				["Diet is crucial in fitness; it provides the necessary nutrients for energy, recovery, and muscle growth.", "Focus on a balanced diet with lean proteins, whole grains, healthy fats, and plenty of fruits and vegetables.", "Staying hydrated and avoiding processed foods can also greatly impact your fitness results."],
+				["Prevent injuries by warming up properly, using correct form and technique, and not overloading your body with too much weight or intensity.", "Incorporating rest days and listening to your body can help prevent overuse injuries.", "Using proper equipment and gradually progressing your workouts can also reduce injury risk."],
+				
+				["Good home workouts include bodyweight exercises like push-ups, squats, lunges, and planks.", "You can also use resistance bands, dumbbells, or household items for added resistance.", "Online workout videos and apps can provide guided home workout routines."],
+				["Aim to drink at least 8 glasses (2 liters) of water a day, more if you're active or in hot climates is the way to keep hydrated.", "Staying hydrated helps maintain energy levels, supports digestion, and aids in recovery."],
+				["It includes proper hydration, eating a balanced post-workout meal, and getting enough sleep.", "Incorporating stretching, foam rolling, and light activity like walking can also aid in recovery.", "Listening to your body and taking rest days as needed is crucial for long-term fitness success."],
+				["To gain muscle mass, focus on strength training with heavy weights and low reps, and ensure you have a protein-rich diet."],["Before a workout,eat a balanced meal with carbohydrates and protein,such as a banana with peanut butter or a smoothie with protein powder."],
+				["To stay motivated, set specific fitness goals, track your progress, and find a workout buddy or join a fitness community.", "Variety in your workouts and listening to music or podcasts while exercising can keep things interesting."]
+				["A mix of cardio, strength training, and flexibility exercises spread throughout the week can be very effective."],
+			];
+	
+			const alternative = [
+				"No results found",
+				"Try again",
+				"I don't understand"
+			];
+	
+			userInput = userInput.toLowerCase();
+	
+			for (let i = 0; i < fitnessQuestions.length; i++) {
+				if (fitnessQuestions[i].includes(userInput)) {
+					const responses = fitnessAnswers[i];
+					return responses[Math.floor(Math.random() * responses.length)];
+				}
+			}
+	
+			return alternative[Math.floor(Math.random() * alternative.length)];
+		}
+	</script>
+	
+	<script src="scripts/script.js"></script>
+	
+</body>
+</html>
